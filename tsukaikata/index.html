@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>人格固定スキル 使い方</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f3f0ea;color:#1e1b17;font:16px/1.75 "Zen Kaku Gothic New",system-ui,sans-serif}
+.gate{min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box}
+.gbox{width:min(420px,100%);background:#fbfaf7;border:1px solid #e3ded4;border-radius:22px;padding:34px 30px;display:flex;flex-direction:column;gap:14px;box-sizing:border-box}
+.gbox h1{font:800 30px/1.2 "Shippori Mincho B1",serif;margin:0}
+.gbox p{margin:0;color:#6b655c;font-size:14px}
+.gbox label{font-weight:700;font-size:14px}
+.gbox input{font:inherit;font-size:16px;padding:12px 14px;border:1px solid #d3ccbf;border-radius:12px;background:#fff;-webkit-user-select:text;user-select:text}
+.gbox button{min-height:48px;border-radius:999px;border:0;background:#1e1b17;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.gbox .er{color:#9b3b3b;font-size:13.5px;min-height:1.4em}
+.gbox .cr{font-size:12px;border-top:1px solid #e3ded4;padding-top:12px}
+:focus-visible{outline:3px solid rgba(46,74,98,.5);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="gate"><div class="gbox" id="gate">
+<h1>人格固定スキル</h1>
+<p>使い方の解説動画は講座生専用です。講座で案内された合言葉を入れてください。</p>
+<label for="gpw">合言葉</label>
+<input id="gpw" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ここに合言葉を入力" autofocus required>
+<button type="button" id="gbtn">ひらく</button>
+<div class="er" id="ger" role="alert"></div>
+<p class="cr">© 著作権はレオに属します。講座生以外への共有・転載・複製は禁止です。</p>
+</div></div>
+<script>
+(()=>{
+const D={s:"7p6UoaiB5b9PRj1uR3RJNA==",i:"FVGxWrnzLPKC5XGa",c:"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",n:250000};
+const u=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+const K='pc-gate-v1';
+document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['s','p','u'].includes((e.key||'').toLowerCase()))e.preventDefault()});
+async function open(pw,quiet){
+  try{
+    const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+    const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u(D.s),iterations:D.n,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+    const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:u(D.i)},key,u(D.c));
+    try{localStorage.setItem(K,pw)}catch(e){}
+    const html=new TextDecoder().decode(raw);document.open();document.write(html);document.close();
+    return true;
+  }catch(e){
+    if(!quiet){document.getElementById('ger').textContent='合言葉がちがいます。もう一度入れてください';document.getElementById('gbtn').textContent='ひらく'}
+    return false;
+  }
+}
+const go=()=>{const v=document.getElementById('gpw').value.normalize('NFKC').trim();if(!v)return;document.getElementById('ger').textContent='';document.getElementById('gbtn').textContent='確認中…';open(v)};
+document.getElementById('gbtn').addEventListener('click',go);
+document.getElementById('gpw').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();go()}});
+let saved='';try{saved=localStorage.getItem(K)||''}catch(e){}
+if(saved)open(saved,true).then(ok=>{if(!ok)try{localStorage.removeItem(K)}catch(e){}});
+})();
+</script>
+</body>
+</html>
